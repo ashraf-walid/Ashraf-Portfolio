@@ -33,6 +33,18 @@ export async function POST(request) {
         const city = request.headers.get("x-vercel-ip-city") || null;
         const geo = (country || city) ? { country, region, city } : null;
 
+        // Ensure unique index for visitorId + sessionId (partial filter to ignore nulls/legacy data)
+        db.collection("visits").createIndex(
+            { visitorId: 1, sessionId: 1 },
+            {
+                unique: true,
+                partialFilterExpression: {
+                    visitorId: { $type: "string" },
+                    sessionId: { $type: "string" }
+                }
+            }
+        ).catch(() => {});
+
         const timestamp = new Date();
 
         await db.collection("visits").insertOne({
@@ -58,6 +70,9 @@ export async function POST(request) {
 
         return NextResponse.json({ success: true }, { status: 200 });
     } catch (error) {
+        if (error.code === 11000) {
+            return NextResponse.json({ success: true, duplicate: true }, { status: 200 });
+        }
         console.error("Error tracking visit:", error);
         return NextResponse.json({ success: false }, { status: 500 });
     }

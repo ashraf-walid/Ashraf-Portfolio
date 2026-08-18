@@ -181,17 +181,25 @@ export default function VisitorsDashboard() {
         );
     }, [filteredActions]);
 
-    // Group Combined Visitor Journeys (Visits + Actions per visitor)
+function getJourneyKey(item) {
+    if (item.visitorId && item.sessionId) {
+        return `${item.visitorId}:${item.sessionId}`;
+    }
+    return item.visitorId || `ip:${item.ip || "unknown"}`;
+}
+
+    // Group Combined Visitor Journeys (Visits + Actions per session)
     const visitorJourneys = useMemo(() => {
         const journeys = {};
 
         // Process Visits
         filteredVisits.forEach((visit) => {
-            const key = visit.visitorId || `ip:${visit.ip || "unknown"}`;
+            const key = getJourneyKey(visit);
             if (!journeys[key]) {
                 journeys[key] = {
                     key,
                     visitorId: visit.visitorId,
+                    sessionId: visit.sessionId,
                     ip: visit.ip,
                     geo: visit.geo,
                     device: visit.device,
@@ -215,11 +223,12 @@ export default function VisitorsDashboard() {
 
         // Process Actions
         filteredActions.forEach((action) => {
-            const key = action.visitorId || `ip:${action.ip || "unknown"}`;
+            const key = getJourneyKey(action);
             if (!journeys[key]) {
                 journeys[key] = {
                     key,
                     visitorId: action.visitorId,
+                    sessionId: action.sessionId,
                     ip: action.ip,
                     geo: action.geo,
                     device: action.device,
@@ -282,7 +291,7 @@ export default function VisitorsDashboard() {
                             </span>
                         </div>
                         <p className="text-xs sm:text-sm text-gray-400 mt-1">
-                            Real-time visitor identity & user interaction analytics
+                            Anonymous visitor and interaction analytics
                         </p>
                     </div>
 
@@ -788,6 +797,16 @@ export default function VisitorsDashboard() {
     );
 }
 
+function formatDuration(firstSeen, lastSeen) {
+    if (!firstSeen || !lastSeen) return "0s";
+    const diffMs = Math.max(0, new Date(lastSeen) - new Date(firstSeen));
+    const seconds = Math.floor(diffMs / 1000);
+    if (seconds < 60) return `${seconds}s`;
+    const minutes = Math.floor(seconds / 60);
+    const remSec = seconds % 60;
+    return `${minutes}m ${remSec}s`;
+}
+
 function VisitorJourneyCard({ journey }) {
     const [isExpanded, setIsExpanded] = useState(false);
 
@@ -797,6 +816,8 @@ function VisitorJourneyCard({ journey }) {
         journey.actions.forEach(a => events.push({ type: 'action', data: a, timestamp: a.timestamp }));
         return events.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
     }, [journey]);
+
+    const sessionDuration = formatDuration(journey.firstSeen, journey.lastSeen);
 
     return (
         <div className="p-4 sm:p-6 hover:bg-white/[0.02] transition-colors">
@@ -811,8 +832,16 @@ function VisitorJourneyCard({ journey }) {
                             <h4 className="text-gray-200 font-bold text-sm sm:text-base truncate">
                                 {journey.visitorId ? `Visitor ${journey.visitorId.slice(0, 8)}` : "Anonymous Visitor"}
                             </h4>
+                            {journey.sessionId && (
+                                <span className="text-[11px] text-blue-300 bg-blue-500/20 border border-blue-500/30 px-2 py-0.5 rounded-full font-mono">
+                                    Session: {journey.sessionId.slice(0, 8)}
+                                </span>
+                            )}
                             <span className="text-[11px] text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">
                                 {journey.visits.length} Visits • {journey.actions.length} Clicks
+                            </span>
+                            <span className="text-[11px] text-purple-300 bg-purple-500/20 border border-purple-500/30 px-2 py-0.5 rounded-full font-medium">
+                                Duration: {sessionDuration}
                             </span>
                         </div>
 
@@ -830,7 +859,7 @@ function VisitorJourneyCard({ journey }) {
                     onClick={() => setIsExpanded(!isExpanded)}
                     className="w-full sm:w-auto flex items-center justify-center gap-2 px-3.5 py-2 bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/10 rounded-xl text-xs font-semibold text-gray-300 transition-all flex-shrink-0"
                 >
-                    <span>{isExpanded ? "Hide Journey" : "View Journey Timeline"}</span>
+                    <span>{isExpanded ? "Hide Session Timeline" : "View Session Timeline"}</span>
                     {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                 </button>
             </div>
