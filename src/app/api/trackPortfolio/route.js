@@ -36,6 +36,12 @@ export async function POST(request) {
         const timestamp = new Date();
 
         await db.collection("visits").insertOne({
+            visitorId: typeof clientData.visitorId === "string"
+              ? clientData.visitorId.slice(0, 100)
+              : null,
+            sessionId: typeof clientData.sessionId === "string"
+              ? clientData.sessionId.slice(0, 100)
+              : null,
             ip,
             userAgent: userAgentString,
             browser: uaResult.browser,

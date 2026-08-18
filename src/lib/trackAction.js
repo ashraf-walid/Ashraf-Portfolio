@@ -32,6 +32,8 @@
  *   buttonLabel: "Download CV"
  * });
  */
+import { getVisitorId, getSessionId } from "./visitorIdentity";
+
 export async function trackAction({ 
     actionType, 
     projectName = null, 
@@ -51,6 +53,8 @@ export async function trackAction({
             projectName,
             projectUrl,
             buttonLabel,
+            visitorId: getVisitorId(),
+            sessionId: getSessionId(),
             screenResolution: `${screenWidth}x${screenHeight}`,
             referrer,
             timezone,

@@ -4,32 +4,32 @@ import Image from "next/image";
 import { ReactTyped } from "react-typed";
 import { motion } from "framer-motion";
 import { useEffect } from "react";
+import { getVisitorId, getSessionId } from "@/lib/visitorIdentity";
 
 export default function HomeSection() {
 
   useEffect(() => {
-    // Collect client-side data
-    const screenWidth = window.screen.width;
-    const screenHeight = window.screen.height;
-    const referrer = document.referrer || "direct";
-    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const language = navigator.language;
+  if (sessionStorage.getItem("portfolio_visit_sent") === "1") return;
 
-    const payload = {
-      screenResolution: `${screenWidth}x${screenHeight}`,
-      referrer,
-      timezone,
-      language
-    };
+  const payload = {
+    visitorId: getVisitorId(),
+    sessionId: getSessionId(),
+    screenResolution: `${window.screen.width}x${window.screen.height}`,
+    referrer: document.referrer || "direct",
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    language: navigator.language,
+  };
 
-    fetch('/api/trackPortfolio', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
-  }, []);
+  fetch("/api/trackPortfolio", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+    .then((response) => {
+      if (response.ok) sessionStorage.setItem("portfolio_visit_sent", "1");
+    })
+    .catch((error) => console.warn("Failed to track visit:", error));
+}, []);
 
   return (
     <section

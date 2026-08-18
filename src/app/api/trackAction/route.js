@@ -43,6 +43,13 @@ export async function POST(request) {
 
         // Save action to database
         await db.collection("actions").insertOne({
+            visitorId: typeof clientData.visitorId === "string"
+              ? clientData.visitorId.slice(0, 100)
+              : null,
+            sessionId: typeof clientData.sessionId === "string"
+              ? clientData.sessionId.slice(0, 100)
+              : null,
+            
             // Action details
             actionType: clientData.actionType, // e.g., "live_demo", "github", "download_cv", "contact"
             projectName: clientData.projectName || null, // e.g., "Amanat"
@@ -59,7 +66,7 @@ export async function POST(request) {
             
             // Additional client data
             screenResolution: clientData.screenResolution || null,
-            referrer: clientData.referrer || request.headers.get("referer") || null,
+            referrer: clientData.referrer || request.headers.get("referrer") || null,
             timezone: clientData.timezone || null,
             language: clientData.language || request.headers.get("accept-language") || null,
             
