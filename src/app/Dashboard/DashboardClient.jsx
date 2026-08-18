@@ -235,25 +235,17 @@ export default function VisitorsDashboard() {
         );
     }, [filteredActions]);
 
-    function getJourneyKey(item) {
-        if (item.visitorId && item.sessionId) {
-            return `${item.visitorId}:${item.sessionId}`;
-        }
-        return item.visitorId || `ip:${item.ip || "unknown"}`;
-    }
-
-    // Group Combined Visitor Journeys (Visits + Actions per session)
+    // Group Combined Visitor Journeys (1 entry per unique visitorId)
     const visitorJourneys = useMemo(() => {
         const journeys = {};
 
         // Process Visits
         filteredVisits.forEach((visit) => {
-            const key = getJourneyKey(visit);
-            if (!journeys[key]) {
-                journeys[key] = {
-                    key,
+            const visitorKey = visit.visitorId || `ip:${visit.ip || "unknown"}`;
+            if (!journeys[visitorKey]) {
+                journeys[visitorKey] = {
+                    visitorKey,
                     visitorId: visit.visitorId,
-                    sessionId: visit.sessionId,
                     ip: visit.ip,
                     geo: visit.geo,
                     device: visit.device,
@@ -261,28 +253,46 @@ export default function VisitorsDashboard() {
                     os: visit.os,
                     visits: [],
                     actions: [],
+                    sessionsMap: {},
                     firstSeen: visit.timestamp,
                     lastSeen: visit.timestamp
                 };
             }
-            journeys[key].visits.push(visit);
+            journeys[visitorKey].visits.push(visit);
 
-            if (new Date(visit.timestamp) < new Date(journeys[key].firstSeen)) {
-                journeys[key].firstSeen = visit.timestamp;
+            const sessionKey = visit.sessionId || "default_session";
+            if (!journeys[visitorKey].sessionsMap[sessionKey]) {
+                journeys[visitorKey].sessionsMap[sessionKey] = {
+                    sessionId: visit.sessionId,
+                    visits: [],
+                    actions: [],
+                    firstSeen: visit.timestamp,
+                    lastSeen: visit.timestamp
+                };
             }
-            if (new Date(visit.timestamp) > new Date(journeys[key].lastSeen)) {
-                journeys[key].lastSeen = visit.timestamp;
+            journeys[visitorKey].sessionsMap[sessionKey].visits.push(visit);
+
+            if (new Date(visit.timestamp) < new Date(journeys[visitorKey].firstSeen)) {
+                journeys[visitorKey].firstSeen = visit.timestamp;
+            }
+            if (new Date(visit.timestamp) > new Date(journeys[visitorKey].lastSeen)) {
+                journeys[visitorKey].lastSeen = visit.timestamp;
+            }
+            if (new Date(visit.timestamp) < new Date(journeys[visitorKey].sessionsMap[sessionKey].firstSeen)) {
+                journeys[visitorKey].sessionsMap[sessionKey].firstSeen = visit.timestamp;
+            }
+            if (new Date(visit.timestamp) > new Date(journeys[visitorKey].sessionsMap[sessionKey].lastSeen)) {
+                journeys[visitorKey].sessionsMap[sessionKey].lastSeen = visit.timestamp;
             }
         });
 
         // Process Actions
         filteredActions.forEach((action) => {
-            const key = getJourneyKey(action);
-            if (!journeys[key]) {
-                journeys[key] = {
-                    key,
+            const visitorKey = action.visitorId || `ip:${action.ip || "unknown"}`;
+            if (!journeys[visitorKey]) {
+                journeys[visitorKey] = {
+                    visitorKey,
                     visitorId: action.visitorId,
-                    sessionId: action.sessionId,
                     ip: action.ip,
                     geo: action.geo,
                     device: action.device,
@@ -290,23 +300,43 @@ export default function VisitorsDashboard() {
                     os: action.os,
                     visits: [],
                     actions: [],
+                    sessionsMap: {},
                     firstSeen: action.timestamp,
                     lastSeen: action.timestamp
                 };
             }
-            journeys[key].actions.push(action);
+            journeys[visitorKey].actions.push(action);
 
-            if (new Date(action.timestamp) < new Date(journeys[key].firstSeen)) {
-                journeys[key].firstSeen = action.timestamp;
+            const sessionKey = action.sessionId || "default_session";
+            if (!journeys[visitorKey].sessionsMap[sessionKey]) {
+                journeys[visitorKey].sessionsMap[sessionKey] = {
+                    sessionId: action.sessionId,
+                    visits: [],
+                    actions: [],
+                    firstSeen: action.timestamp,
+                    lastSeen: action.timestamp
+                };
             }
-            if (new Date(action.timestamp) > new Date(journeys[key].lastSeen)) {
-                journeys[key].lastSeen = action.timestamp;
+            journeys[visitorKey].sessionsMap[sessionKey].actions.push(action);
+
+            if (new Date(action.timestamp) < new Date(journeys[visitorKey].firstSeen)) {
+                journeys[visitorKey].firstSeen = action.timestamp;
+            }
+            if (new Date(action.timestamp) > new Date(journeys[visitorKey].lastSeen)) {
+                journeys[visitorKey].lastSeen = action.timestamp;
+            }
+            if (new Date(action.timestamp) < new Date(journeys[visitorKey].sessionsMap[sessionKey].firstSeen)) {
+                journeys[visitorKey].sessionsMap[sessionKey].firstSeen = action.timestamp;
+            }
+            if (new Date(action.timestamp) > new Date(journeys[visitorKey].sessionsMap[sessionKey].lastSeen)) {
+                journeys[visitorKey].sessionsMap[sessionKey].lastSeen = action.timestamp;
             }
         });
 
-        return Object.values(journeys).sort((a, b) => 
-            new Date(b.lastSeen) - new Date(a.lastSeen)
-        );
+        return Object.values(journeys).map((visitor) => ({
+            ...visitor,
+            sessions: Object.values(visitor.sessionsMap).sort((a, b) => new Date(b.lastSeen) - new Date(a.lastSeen))
+        })).sort((a, b) => new Date(b.lastSeen) - new Date(a.lastSeen));
     }, [filteredVisits, filteredActions]);
 
     const containerVariants = {
@@ -895,14 +925,9 @@ function VisitorJourneyCard({
 }) {
     const [isExpanded, setIsExpanded] = useState(false);
 
-    const allEvents = useMemo(() => {
-        const events = [];
-        journey.visits.forEach(v => events.push({ type: 'visit', data: v, timestamp: v.timestamp }));
-        journey.actions.forEach(a => events.push({ type: 'action', data: a, timestamp: a.timestamp }));
-        return events.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-    }, [journey]);
-
-    const sessionDuration = formatDuration(journey.firstSeen, journey.lastSeen);
+    const totalSessions = journey.sessions?.length || 1;
+    const totalVisits = journey.visits.length;
+    const totalClicks = journey.actions.length;
 
     return (
         <div className="p-4 sm:p-6 hover:bg-white/[0.02] transition-colors">
@@ -962,16 +987,11 @@ function VisitorJourneyCard({
                                 </>
                             )}
 
-                            {journey.sessionId && (
-                                <span className="text-[11px] text-blue-300 bg-blue-500/20 border border-blue-500/30 px-2 py-0.5 rounded-full font-mono">
-                                    Session: {journey.sessionId.slice(0, 8)}
-                                </span>
-                            )}
-                            <span className="text-[11px] text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">
-                                {journey.visits.length} Visits • {journey.actions.length} Clicks
+                            <span className="text-[11px] text-blue-300 bg-blue-500/20 border border-blue-500/30 px-2.5 py-0.5 rounded-full font-medium">
+                                {totalSessions} {totalSessions === 1 ? "Session" : "Sessions"}
                             </span>
-                            <span className="text-[11px] text-purple-300 bg-purple-500/20 border border-purple-500/30 px-2 py-0.5 rounded-full font-medium">
-                                Duration: {sessionDuration}
+                            <span className="text-[11px] text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-medium">
+                                {totalVisits} Visits • {totalClicks} Clicks
                             </span>
                         </div>
 
@@ -981,6 +1001,10 @@ function VisitorJourneyCard({
                             <span className="font-mono text-gray-400">IP: {journey.ip || "Unknown"}</span>
                             <span className="text-gray-600">•</span>
                             <span>{journey.browser?.name || "Browser"} / {journey.os?.name || "OS"}</span>
+                            <span className="text-gray-600">•</span>
+                            <span className="text-gray-400">
+                                Last active: {new Date(journey.lastSeen).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -989,7 +1013,7 @@ function VisitorJourneyCard({
                     onClick={() => setIsExpanded(!isExpanded)}
                     className="w-full sm:w-auto flex items-center justify-center gap-2 px-3.5 py-2 bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/10 rounded-xl text-xs font-semibold text-gray-300 transition-all flex-shrink-0"
                 >
-                    <span>{isExpanded ? "Hide Session Timeline" : "View Session Timeline"}</span>
+                    <span>{isExpanded ? "Hide Details" : "View Visitor Sessions"}</span>
                     {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                 </button>
             </div>
@@ -1001,43 +1025,67 @@ function VisitorJourneyCard({
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.25 }}
-                        className="mt-4 pt-4 border-t border-white/5 space-y-3"
+                        className="mt-4 pt-4 border-t border-white/5 space-y-4"
                     >
                         <h5 className="text-xs sm:text-sm font-semibold text-gray-300 flex items-center gap-2">
                             <Compass size={14} className="text-emerald-400" />
-                            Activity Stream ({allEvents.length} total events)
+                            Visitor Sessions Breakdown ({journey.sessions.length} sessions)
                         </h5>
 
-                        <div className="space-y-2.5">
-                            {allEvents.map((evt, idx) => (
-                                <div key={idx} className="flex items-start gap-3 p-3 bg-white/[0.02] rounded-xl border border-white/5">
-                                    <div className={`w-2.5 h-2.5 rounded-full mt-1.5 flex-shrink-0 ${evt.type === 'visit' ? 'bg-blue-400' : 'bg-purple-400'}`} />
-                                    
-                                    <div className="flex-1 min-w-0">
-                                        <div className="flex flex-wrap items-center justify-between gap-2">
-                                            {evt.type === 'visit' ? (
-                                                <span className="text-xs font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-full">
-                                                    Page Visit ({evt.data.referrer || "Direct"})
-                                                </span>
-                                            ) : (
-                                                <ActionBadge actionType={evt.data.actionType} buttonLabel={evt.data.buttonLabel} />
-                                            )}
+                        <div className="space-y-3">
+                            {journey.sessions.map((sess, sIdx) => {
+                                const sessEvents = [
+                                    ...sess.visits.map(v => ({ type: 'visit', data: v, timestamp: v.timestamp })),
+                                    ...sess.actions.map(a => ({ type: 'action', data: a, timestamp: a.timestamp }))
+                                ].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
-                                            <span className="text-[11px] text-gray-500">
-                                                {new Date(evt.timestamp).toLocaleString(undefined, {
-                                                    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-                                                })}
+                                const duration = formatDuration(sess.firstSeen, sess.lastSeen);
+
+                                return (
+                                    <div key={sIdx} className="bg-black/30 border border-white/5 rounded-2xl p-3.5 space-y-2.5">
+                                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-2">
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-xs font-mono text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-full">
+                                                    Session: {sess.sessionId ? sess.sessionId.slice(0, 10) : "Default"}
+                                                </span>
+                                                <span className="text-xs text-purple-300 bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded-full">
+                                                    Duration: {duration}
+                                                </span>
+                                            </div>
+                                            <span className="text-[11px] text-gray-400">
+                                                {new Date(sess.firstSeen).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                                             </span>
                                         </div>
 
-                                        {evt.type === 'action' && evt.data.projectName && (
-                                            <p className="text-xs text-gray-300 mt-1 font-medium">
-                                                Clicked on project: <span className="text-purple-300">{evt.data.projectName}</span>
-                                            </p>
-                                        )}
+                                        <div className="space-y-2">
+                                            {sessEvents.map((evt, evtIdx) => (
+                                                <div key={evtIdx} className="flex items-start gap-2.5 p-2 bg-white/[0.02] rounded-xl border border-white/5 text-xs">
+                                                    <div className={`w-2 h-2 rounded-full mt-1.5 flex-shrink-0 ${evt.type === 'visit' ? 'bg-blue-400' : 'bg-purple-400'}`} />
+                                                    <div className="flex-1 min-w-0">
+                                                        <div className="flex items-center justify-between gap-2">
+                                                            {evt.type === 'visit' ? (
+                                                                <span className="font-semibold text-blue-300">
+                                                                    Visited Page ({evt.data.referrer || "Direct"})
+                                                                </span>
+                                                            ) : (
+                                                                <ActionBadge actionType={evt.data.actionType} buttonLabel={evt.data.buttonLabel} />
+                                                            )}
+                                                            <span className="text-[10px] text-gray-500">
+                                                                {new Date(evt.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                                                            </span>
+                                                        </div>
+                                                        {evt.type === 'action' && evt.data.projectName && (
+                                                            <p className="text-gray-300 mt-0.5">
+                                                                Project: <span className="text-purple-300 font-medium">{evt.data.projectName}</span>
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
                                     </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     </motion.div>
                 )}

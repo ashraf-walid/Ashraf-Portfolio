@@ -17,6 +17,12 @@ export async function GET(req) {
 
     return NextResponse.json(profiles, { status: 200 });
   } catch (error) {
+    if (error.name === "AuthError") {
+      return NextResponse.json({ error: error.message }, { status: 401 });
+    }
+    if (error.name === "ForbiddenError") {
+      return NextResponse.json({ error: error.message }, { status: 403 });
+    }
     console.error("Error fetching visitor profiles:", error);
     return NextResponse.json(
       { error: "Failed to fetch visitor profiles" },
