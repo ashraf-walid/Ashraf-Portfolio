@@ -21,12 +21,23 @@ import {
     X,
     Compass,
     ChevronDown,
-    ChevronUp
+    ChevronUp,
+    Edit3
 } from "lucide-react";
+
+function getVisitorDisplayName(visitorId, profiles) {
+    if (!visitorId) return "Anonymous Visitor";
+    return profiles[visitorId]?.displayName || `Visitor ${visitorId.slice(0, 8)}`;
+}
 
 export default function VisitorsDashboard() {
     const [visits, setVisits] = useState([]);
     const [actions, setActions] = useState([]);
+    const [visitorProfiles, setVisitorProfiles] = useState({});
+    const [editingVisitorId, setEditingVisitorId] = useState(null);
+    const [nameDraft, setNameDraft] = useState("");
+    const [savingName, setSavingName] = useState(false);
+
     const [loading, setLoading] = useState(true);
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [activeTab, setActiveTab] = useState("journey"); // "journey", "visits", "actions"
@@ -40,16 +51,27 @@ export default function VisitorsDashboard() {
         
         Promise.all([
             fetch("/api/visits").then((res) => res.json()),
-            fetch("/api/actions").then((res) => res.json())
+            fetch("/api/actions").then((res) => res.json()),
+            fetch("/api/visitorProfiles").then((res) => res.json())
         ])
-            .then(([visitsData, actionsData]) => {
+            .then(([visitsData, actionsData, profilesData]) => {
+                const profileMap = {};
+                if (Array.isArray(profilesData)) {
+                    profilesData.forEach((profile) => {
+                        if (profile.visitorId) {
+                            profileMap[profile.visitorId] = profile;
+                        }
+                    });
+                }
+
                 setVisits(Array.isArray(visitsData) ? visitsData : []);
                 setActions(Array.isArray(actionsData) ? actionsData : []);
+                setVisitorProfiles(profileMap);
                 setLoading(false);
                 setIsRefreshing(false);
             })
             .catch((error) => {
-                console.error("Error fetching data:", error);
+                console.error("Error fetching analytics data:", error);
                 setLoading(false);
                 setIsRefreshing(false);
             });
@@ -58,6 +80,34 @@ export default function VisitorsDashboard() {
     useEffect(() => {
         fetchData();
     }, []);
+
+    async function saveVisitorName(visitorId) {
+        const displayName = nameDraft.trim();
+        if (!visitorId || !displayName) return;
+
+        setSavingName(true);
+        try {
+            const response = await fetch("/api/visitorProfiles", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ visitorId, displayName }),
+            });
+
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || "Failed to save name");
+
+            setVisitorProfiles((current) => ({
+                ...current,
+                [visitorId]: data,
+            }));
+            setEditingVisitorId(null);
+            setNameDraft("");
+        } catch (error) {
+            console.error("Error saving visitor name:", error);
+        } finally {
+            setSavingName(false);
+        }
+    }
 
     // Raw arrays
     const visitsArray = useMemo(() => (Array.isArray(visits) ? visits : []), [visits]);
@@ -75,6 +125,7 @@ export default function VisitorsDashboard() {
             const city = visit.geo?.city?.toLowerCase() || "";
             const ip = visit.ip?.toLowerCase() || "";
             const visitorId = visit.visitorId?.toLowerCase() || "";
+            const displayName = getVisitorDisplayName(visit.visitorId, visitorProfiles).toLowerCase();
             const browser = visit.browser?.name?.toLowerCase() || "";
             const os = visit.os?.name?.toLowerCase() || "";
             const referrer = visit.referrer?.toLowerCase() || "";
@@ -84,12 +135,13 @@ export default function VisitorsDashboard() {
                 city.includes(q) ||
                 ip.includes(q) ||
                 visitorId.includes(q) ||
+                displayName.includes(q) ||
                 browser.includes(q) ||
                 os.includes(q) ||
                 referrer.includes(q)
             );
         });
-    }, [visitsArray, searchQuery, deviceFilter]);
+    }, [visitsArray, searchQuery, deviceFilter, visitorProfiles]);
 
     // Filtered Actions
     const filteredActions = useMemo(() => {
@@ -103,6 +155,7 @@ export default function VisitorsDashboard() {
             const city = action.geo?.city?.toLowerCase() || "";
             const ip = action.ip?.toLowerCase() || "";
             const visitorId = action.visitorId?.toLowerCase() || "";
+            const displayName = getVisitorDisplayName(action.visitorId, visitorProfiles).toLowerCase();
             const actionType = action.actionType?.toLowerCase() || "";
             const buttonLabel = action.buttonLabel?.toLowerCase() || "";
             const projectName = action.projectName?.toLowerCase() || "";
@@ -112,12 +165,13 @@ export default function VisitorsDashboard() {
                 city.includes(q) ||
                 ip.includes(q) ||
                 visitorId.includes(q) ||
+                displayName.includes(q) ||
                 actionType.includes(q) ||
                 buttonLabel.includes(q) ||
                 projectName.includes(q)
             );
         });
-    }, [actionsArray, searchQuery, deviceFilter]);
+    }, [actionsArray, searchQuery, deviceFilter, visitorProfiles]);
 
     // Calculate Visits Stats with visitorId fallback
     const uniqueVisitors = new Set(
@@ -181,12 +235,12 @@ export default function VisitorsDashboard() {
         );
     }, [filteredActions]);
 
-function getJourneyKey(item) {
-    if (item.visitorId && item.sessionId) {
-        return `${item.visitorId}:${item.sessionId}`;
+    function getJourneyKey(item) {
+        if (item.visitorId && item.sessionId) {
+            return `${item.visitorId}:${item.sessionId}`;
+        }
+        return item.visitorId || `ip:${item.ip || "unknown"}`;
     }
-    return item.visitorId || `ip:${item.ip || "unknown"}`;
-}
 
     // Group Combined Visitor Journeys (Visits + Actions per session)
     const visitorJourneys = useMemo(() => {
@@ -352,7 +406,7 @@ function getJourneyKey(item) {
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="Search Visitor ID, IP, country, project..."
+                                placeholder="Search Visitor Name, ID, IP, country..."
                                 className="w-full bg-[#1e1e1e]/80 border border-white/10 rounded-2xl pl-10 pr-8 py-2 text-xs sm:text-sm text-gray-200 placeholder:text-gray-500 focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/60 transition-all"
                             />
                             {searchQuery && (
@@ -447,7 +501,7 @@ function getJourneyKey(item) {
                                 <h3 className="text-base sm:text-lg font-bold text-white">Combined Visitor Journeys</h3>
                             </div>
                             <span className="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/5">
-                                Showing {visitorJourneys.length} visitor profiles
+                                Showing {visitorJourneys.length} visitor sessions
                             </span>
                         </div>
 
@@ -459,7 +513,24 @@ function getJourneyKey(item) {
                                 </div>
                             ) : (
                                 visitorJourneys.map((journey, idx) => (
-                                    <VisitorJourneyCard key={idx} journey={journey} />
+                                    <VisitorJourneyCard
+                                        key={idx}
+                                        journey={journey}
+                                        displayName={getVisitorDisplayName(journey.visitorId, visitorProfiles)}
+                                        isEditing={editingVisitorId === journey.visitorId}
+                                        nameDraft={nameDraft}
+                                        savingName={savingName}
+                                        onStartEdit={() => {
+                                            setEditingVisitorId(journey.visitorId);
+                                            setNameDraft(visitorProfiles[journey.visitorId]?.displayName || "");
+                                        }}
+                                        onNameDraftChange={setNameDraft}
+                                        onSaveName={() => saveVisitorName(journey.visitorId)}
+                                        onCancelEdit={() => {
+                                            setEditingVisitorId(null);
+                                            setNameDraft("");
+                                        }}
+                                    />
                                 ))
                             )}
                         </div>
@@ -520,7 +591,7 @@ function getJourneyKey(item) {
                                             <div className="flex items-center justify-between">
                                                 <div>
                                                     <p className="text-sm font-bold text-white">
-                                                        {visit.visitorId ? `Visitor ${visit.visitorId.slice(0, 8)}` : "Anonymous"}
+                                                        {getVisitorDisplayName(visit.visitorId, visitorProfiles)}
                                                     </p>
                                                     <p className="text-xs text-gray-500">IP: {visit.ip || "Unknown"}</p>
                                                 </div>
@@ -579,7 +650,7 @@ function getJourneyKey(item) {
                                                 <tr key={index} className="hover:bg-white/[0.03] transition-colors duration-150">
                                                     <td className="p-4">
                                                         <p className="text-gray-200 font-medium">
-                                                            {visit.visitorId ? `Visitor ${visit.visitorId.slice(0, 8)}` : "Anonymous"}
+                                                            {getVisitorDisplayName(visit.visitorId, visitorProfiles)}
                                                         </p>
                                                         <p className="text-xs text-gray-500">IP: {visit.ip || "Unknown"}</p>
                                                     </td>
@@ -693,7 +764,11 @@ function getJourneyKey(item) {
                                     </div>
                                 ) : (
                                     userActivities.map((user, userIndex) => (
-                                        <UserActivityCard key={userIndex} user={user} />
+                                        <UserActivityCard
+                                            key={userIndex}
+                                            user={user}
+                                            displayName={getVisitorDisplayName(user.visitorId, visitorProfiles)}
+                                        />
                                     ))
                                 )}
                             </div>
@@ -723,7 +798,7 @@ function getJourneyKey(item) {
                                                 <tr key={index} className="hover:bg-white/[0.03] transition-colors duration-150">
                                                     <td className="p-4">
                                                         <p className="text-gray-200 font-medium">
-                                                            {action.visitorId ? `Visitor ${action.visitorId.slice(0, 8)}` : "Anonymous"}
+                                                            {getVisitorDisplayName(action.visitorId, visitorProfiles)}
                                                         </p>
                                                         <p className="text-xs text-gray-500">IP: {action.ip || "Unknown"}</p>
                                                     </td>
@@ -807,7 +882,17 @@ function formatDuration(firstSeen, lastSeen) {
     return `${minutes}m ${remSec}s`;
 }
 
-function VisitorJourneyCard({ journey }) {
+function VisitorJourneyCard({
+    journey,
+    displayName,
+    isEditing,
+    nameDraft,
+    savingName,
+    onStartEdit,
+    onNameDraftChange,
+    onSaveName,
+    onCancelEdit,
+}) {
     const [isExpanded, setIsExpanded] = useState(false);
 
     const allEvents = useMemo(() => {
@@ -829,9 +914,54 @@ function VisitorJourneyCard({ journey }) {
 
                     <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                            <h4 className="text-gray-200 font-bold text-sm sm:text-base truncate">
-                                {journey.visitorId ? `Visitor ${journey.visitorId.slice(0, 8)}` : "Anonymous Visitor"}
-                            </h4>
+                            {isEditing ? (
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <input
+                                        value={nameDraft}
+                                        onChange={(event) => onNameDraftChange(event.target.value)}
+                                        onKeyDown={(event) => {
+                                            if (event.key === "Enter") onSaveName();
+                                            if (event.key === "Escape") onCancelEdit();
+                                        }}
+                                        maxLength={80}
+                                        autoFocus
+                                        className="w-44 rounded-lg border border-blue-500/40 bg-black/30 px-2.5 py-1 text-sm text-white outline-none focus:ring-2 focus:ring-blue-500/30"
+                                        placeholder="اسم الزائر"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={onSaveName}
+                                        disabled={savingName || !nameDraft.trim()}
+                                        className="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white disabled:opacity-50 hover:bg-emerald-500 transition-colors"
+                                    >
+                                        {savingName ? "Saving..." : "Save"}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={onCancelEdit}
+                                        className="rounded-lg bg-white/10 px-2.5 py-1 text-xs text-gray-300 hover:bg-white/20 transition-colors"
+                                    >
+                                        Cancel
+                                    </button>
+                                </div>
+                            ) : (
+                                <>
+                                    <h4 className="text-gray-200 font-bold text-sm sm:text-base truncate">
+                                        {displayName}
+                                    </h4>
+                                    {journey.visitorId && (
+                                        <button
+                                            type="button"
+                                            onClick={onStartEdit}
+                                            className="rounded-md bg-white/10 px-2 py-1 text-[11px] text-gray-300 hover:bg-white/20 transition-colors flex items-center gap-1"
+                                        >
+                                            <Edit3 size={11} />
+                                            <span>Edit name</span>
+                                        </button>
+                                    )}
+                                </>
+                            )}
+
                             {journey.sessionId && (
                                 <span className="text-[11px] text-blue-300 bg-blue-500/20 border border-blue-500/30 px-2 py-0.5 rounded-full font-mono">
                                     Session: {journey.sessionId.slice(0, 8)}
@@ -916,7 +1046,7 @@ function VisitorJourneyCard({ journey }) {
     );
 }
 
-function UserActivityCard({ user }) {
+function UserActivityCard({ user, displayName }) {
     const [isExpanded, setIsExpanded] = useState(false);
     
     const sortedActions = useMemo(() => {
@@ -941,7 +1071,7 @@ function UserActivityCard({ user }) {
                     <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
                             <h4 className="text-gray-200 font-bold text-sm sm:text-base truncate">
-                                {user.visitorId ? `Visitor ${user.visitorId.slice(0, 8)}` : "Anonymous Visitor"}
+                                {displayName}
                             </h4>
                             <span className="text-[11px] text-purple-300 bg-purple-500/20 border border-purple-500/30 px-2 py-0.5 rounded-full font-medium">
                                 {user.actions.length} {user.actions.length === 1 ? 'click' : 'clicks'}
