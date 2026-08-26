@@ -25,16 +25,27 @@ import {
     Edit3
 } from "lucide-react";
 
-function getVisitorDisplayName(visitorId, profiles) {
-    if (!visitorId) return "Anonymous Visitor";
-    return profiles[visitorId]?.displayName || `Visitor ${visitorId.slice(0, 8)}`;
+function getVisitorDisplayName(visitorId, profiles, fallbackKey) {
+    if (visitorId && profiles[visitorId]?.displayName) {
+        return profiles[visitorId].displayName;
+    }
+    if (fallbackKey && profiles[fallbackKey]?.displayName) {
+        return profiles[fallbackKey].displayName;
+    }
+    if (visitorId) {
+        return `Visitor ${visitorId.slice(0, 8)}`;
+    }
+    if (fallbackKey && fallbackKey.startsWith("ip:")) {
+        return `Visitor (${fallbackKey.replace("ip:", "")})`;
+    }
+    return "Anonymous Visitor";
 }
 
 export default function VisitorsDashboard() {
     const [visits, setVisits] = useState([]);
     const [actions, setActions] = useState([]);
     const [visitorProfiles, setVisitorProfiles] = useState({});
-    const [editingVisitorId, setEditingVisitorId] = useState(null);
+    const [editingVisitorKey, setEditingVisitorKey] = useState(null);
     const [nameDraft, setNameDraft] = useState("");
     const [savingName, setSavingName] = useState(false);
 
@@ -81,16 +92,16 @@ export default function VisitorsDashboard() {
         fetchData();
     }, []);
 
-    async function saveVisitorName(visitorId) {
+    async function saveVisitorName(visitorKey) {
         const displayName = nameDraft.trim();
-        if (!visitorId || !displayName) return;
+        if (!visitorKey || !displayName) return;
 
         setSavingName(true);
         try {
             const response = await fetch("/api/visitorProfiles", {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ visitorId, displayName }),
+                body: JSON.stringify({ visitorId: visitorKey, displayName }),
             });
 
             const data = await response.json();
@@ -98,9 +109,9 @@ export default function VisitorsDashboard() {
 
             setVisitorProfiles((current) => ({
                 ...current,
-                [visitorId]: data,
+                [visitorKey]: data,
             }));
-            setEditingVisitorId(null);
+            setEditingVisitorKey(null);
             setNameDraft("");
         } catch (error) {
             console.error("Error saving visitor name:", error);
@@ -125,7 +136,7 @@ export default function VisitorsDashboard() {
             const city = visit.geo?.city?.toLowerCase() || "";
             const ip = visit.ip?.toLowerCase() || "";
             const visitorId = visit.visitorId?.toLowerCase() || "";
-            const displayName = getVisitorDisplayName(visit.visitorId, visitorProfiles).toLowerCase();
+            const displayName = getVisitorDisplayName(visit.visitorId, visitorProfiles, visit.ip ? `ip:${visit.ip}` : null).toLowerCase();
             const browser = visit.browser?.name?.toLowerCase() || "";
             const os = visit.os?.name?.toLowerCase() || "";
             const referrer = visit.referrer?.toLowerCase() || "";
@@ -155,7 +166,7 @@ export default function VisitorsDashboard() {
             const city = action.geo?.city?.toLowerCase() || "";
             const ip = action.ip?.toLowerCase() || "";
             const visitorId = action.visitorId?.toLowerCase() || "";
-            const displayName = getVisitorDisplayName(action.visitorId, visitorProfiles).toLowerCase();
+            const displayName = getVisitorDisplayName(action.visitorId, visitorProfiles, action.ip ? `ip:${action.ip}` : null).toLowerCase();
             const actionType = action.actionType?.toLowerCase() || "";
             const buttonLabel = action.buttonLabel?.toLowerCase() || "";
             const projectName = action.projectName?.toLowerCase() || "";
@@ -546,18 +557,18 @@ export default function VisitorsDashboard() {
                                     <VisitorJourneyCard
                                         key={idx}
                                         journey={journey}
-                                        displayName={getVisitorDisplayName(journey.visitorId, visitorProfiles)}
-                                        isEditing={editingVisitorId === journey.visitorId}
+                                        displayName={getVisitorDisplayName(journey.visitorId, visitorProfiles, journey.visitorKey)}
+                                        isEditing={Boolean(editingVisitorKey && editingVisitorKey === journey.visitorKey)}
                                         nameDraft={nameDraft}
                                         savingName={savingName}
                                         onStartEdit={() => {
-                                            setEditingVisitorId(journey.visitorId);
-                                            setNameDraft(visitorProfiles[journey.visitorId]?.displayName || "");
+                                            setEditingVisitorKey(journey.visitorKey);
+                                            setNameDraft(visitorProfiles[journey.visitorKey]?.displayName || visitorProfiles[journey.visitorId]?.displayName || "");
                                         }}
                                         onNameDraftChange={setNameDraft}
-                                        onSaveName={() => saveVisitorName(journey.visitorId)}
+                                        onSaveName={() => saveVisitorName(journey.visitorKey)}
                                         onCancelEdit={() => {
-                                            setEditingVisitorId(null);
+                                            setEditingVisitorKey(null);
                                             setNameDraft("");
                                         }}
                                     />
@@ -621,7 +632,7 @@ export default function VisitorsDashboard() {
                                             <div className="flex items-center justify-between">
                                                 <div>
                                                     <p className="text-sm font-bold text-white">
-                                                        {getVisitorDisplayName(visit.visitorId, visitorProfiles)}
+                                                        {getVisitorDisplayName(visit.visitorId, visitorProfiles, visit.visitorKey || (visit.ip ? `ip:${visit.ip}` : null))}
                                                     </p>
                                                     <p className="text-xs text-gray-500">IP: {visit.ip || "Unknown"}</p>
                                                 </div>
@@ -680,7 +691,7 @@ export default function VisitorsDashboard() {
                                                 <tr key={index} className="hover:bg-white/[0.03] transition-colors duration-150">
                                                     <td className="p-4">
                                                         <p className="text-gray-200 font-medium">
-                                                            {getVisitorDisplayName(visit.visitorId, visitorProfiles)}
+                                                            {getVisitorDisplayName(visit.visitorId, visitorProfiles, visit.ip ? `ip:${visit.ip}` : null)}
                                                         </p>
                                                         <p className="text-xs text-gray-500">IP: {visit.ip || "Unknown"}</p>
                                                     </td>
@@ -797,7 +808,7 @@ export default function VisitorsDashboard() {
                                         <UserActivityCard
                                             key={userIndex}
                                             user={user}
-                                            displayName={getVisitorDisplayName(user.visitorId, visitorProfiles)}
+                                            displayName={getVisitorDisplayName(user.visitorId, visitorProfiles, user.userId)}
                                         />
                                     ))
                                 )}
@@ -828,7 +839,7 @@ export default function VisitorsDashboard() {
                                                 <tr key={index} className="hover:bg-white/[0.03] transition-colors duration-150">
                                                     <td className="p-4">
                                                         <p className="text-gray-200 font-medium">
-                                                            {getVisitorDisplayName(action.visitorId, visitorProfiles)}
+                                                            {getVisitorDisplayName(action.visitorId, visitorProfiles, action.ip ? `ip:${action.ip}` : null)}
                                                         </p>
                                                         <p className="text-xs text-gray-500">IP: {action.ip || "Unknown"}</p>
                                                     </td>
@@ -974,16 +985,14 @@ function VisitorJourneyCard({
                                     <h4 className="text-gray-200 font-bold text-sm sm:text-base truncate">
                                         {displayName}
                                     </h4>
-                                    {journey.visitorId && (
-                                        <button
-                                            type="button"
-                                            onClick={onStartEdit}
-                                            className="rounded-md bg-white/10 px-2 py-1 text-[11px] text-gray-300 hover:bg-white/20 transition-colors flex items-center gap-1"
-                                        >
-                                            <Edit3 size={11} />
-                                            <span>Edit name</span>
-                                        </button>
-                                    )}
+                                    <button
+                                        type="button"
+                                        onClick={onStartEdit}
+                                        className="rounded-md bg-white/10 px-2 py-1 text-[11px] text-gray-300 hover:bg-white/20 transition-colors flex items-center gap-1"
+                                    >
+                                        <Edit3 size={11} />
+                                        <span>Edit name</span>
+                                    </button>
                                 </>
                             )}
 
