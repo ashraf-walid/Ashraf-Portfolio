@@ -400,6 +400,16 @@ export default function ContactSection() {
                 I typically respond to messages within 24 hours. For urgent inquiries,
                 feel free to call or send a direct email.
               </p>
+              <a
+                href="https://wa.me/201000980788"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                onClick={() => trackAction({ actionType: "contact_whatsapp", buttonLabel: "WhatsApp" })}
+                className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-[#25D366] hover:bg-[#1eb856] text-black font-semibold rounded-full transition focus:outline-none focus:ring-2 focus:ring-accent"
+              >
+                Chat on WhatsApp
+              </a>
             </motion.div>
           </motion.div>
         </motion.div>

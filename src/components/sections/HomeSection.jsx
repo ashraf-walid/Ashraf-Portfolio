@@ -82,8 +82,8 @@ export default function HomeSection() {
           <ReactTyped
             strings={[
               "Full-Stack Developer",
-              "Financial & Operational Systems",
-              "Arabic RTL · Offline-First PWAs",
+              "Financial Systems Developer",
+              "Offline-First PWA Developer",
             ]}
             typeSpeed={80}
             backSpeed={40}
@@ -104,6 +104,20 @@ export default function HomeSection() {
         >
           I build Arabic RTL financial and operational systems with Next.js, React, and TypeScript — client accounts, invoicing, balances, and role-based workflows that keep working offline. My commerce and accounting background means I understand the business rules behind the screens, not just the screens.
         </motion.p>
+        <motion.ul
+          className="flex flex-wrap gap-2 justify-center md:justify-start"
+          aria-label="Quick facts"
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+          }}
+        >
+          {["Based in Egypt", "Arabic RTL", "Offline-first PWAs"].map((chip) => (
+            <li key={chip} className="px-3 py-1 text-sm text-gray-200 bg-[#232323] border border-gray-600 rounded-full">
+              {chip}
+            </li>
+          ))}
+        </motion.ul>
         <motion.div
           className="flex flex-col sm:flex-row gap-4 mt-8 sm:mt-12 md:mt-16 justify-center md:justify-start"
           variants={{
@@ -168,6 +182,14 @@ export default function HomeSection() {
           />
         </motion.div>
       </motion.div>
+      <a
+        href="#projects"
+        aria-label="Scroll down to projects"
+        className="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1 text-gray-400 hover:text-white transition focus:outline-none focus:ring-2 focus:ring-accent rounded-full px-3 py-1"
+      >
+        <span className="text-xs tracking-wide">Projects</span>
+        <span aria-hidden="true" className="bounceArrow text-lg leading-none">↓</span>
+      </a>
     </section>
   );
 }

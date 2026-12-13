@@ -1,12 +1,12 @@
 {
   "id": "/",
-  "name": "Ashraf Portfolio",
-  "short_name": "Portfolio",
-  "description": "This is my portfolio PWA application",
+  "name": "Ashraf Elgezery — Portfolio",
+  "short_name": "Ashraf Elgezery",
+  "description": "Full-Stack Developer building Arabic RTL financial and operational systems with Next.js, React, and TypeScript.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#1f1f1f",
+  "theme_color": "#1f1f1f",
   "scope": "/",
   "orientation": "any",
   "icons": [

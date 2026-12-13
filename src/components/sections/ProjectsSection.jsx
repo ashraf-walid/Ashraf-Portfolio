@@ -30,6 +30,7 @@ export default function ProjectsSection() {
     {
       id: 10,
       name: "LifeCore — Personal Finance PWA",
+      image: "/projects/lifecore.svg",
       description: "Personal finance tracking fails when entry is slow and reminders are missed. I built a mobile-first, offline-first Arabic RTL PWA for accounts, installments, statements, tasks, notes, and links. Key decisions: server-side installment reminders via push notifications, persistent local caching so repeat opens are instant on mobile data, and Arabic-insensitive search across records. The result is a one-question-per-screen tool designed around daily use, not accounting completeness.",
       technologies: ["Next.js 16", "TypeScript", "Tailwind CSS", "Zustand", "IndexedDB", "MongoDB", "Web Push"],
       githubRepo: "https://github.com/ashraf-walid/LifeCore",
@@ -150,7 +151,7 @@ export default function ProjectsSection() {
               }
             }}
           >
-            {projects.filter(project => project.featured).map((project) => (
+            {projects.filter(project => project.featured).map((project, index) => (
               <motion.div
                 key={project.id}
                 className="group"
@@ -181,7 +182,8 @@ export default function ProjectsSection() {
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-cover hover:scale-105 transition-transform duration-500"
-                        priority={project.featured}
+                        priority={index === 0}
+                        unoptimized={project.image.endsWith(".svg")}
                         placeholder="blur"
                         blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII="
                       />) : (
@@ -201,7 +203,7 @@ export default function ProjectsSection() {
                         <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
                           <div className="text-center text-white">
                             <p className="text-lg font-semibold mb-2">View Project</p>
-                            <p className="text-sm opacity-90">Click to see more details</p>
+                            <p className="text-sm opacity-90">Open live demo</p>
                           </div>
                         </div>
                       </a>
@@ -366,11 +368,19 @@ export default function ProjectsSection() {
                       </div>
                     )}
                     {/* Overlay on hover */}
-                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
-                      <div className="text-center text-white">
-                        <p className="text-sm font-semibold">View Project</p>
-                      </div>
-                    </div>
+                    {project.liveDemo ? (
+                      <a
+                        href={project.liveDemo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open live demo of ${project.name}`}
+                        className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20"
+                      >
+                        <span className="text-center text-white">
+                          <span className="block text-sm font-semibold">View Project</span>
+                        </span>
+                      </a>
+                    ) : null}
                   </div>
 
                   {/* Project Content */}

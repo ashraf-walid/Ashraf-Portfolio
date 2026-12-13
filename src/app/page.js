@@ -5,6 +5,7 @@ import SkillsSection from "../components/sections/SkillsSection";
 import ProjectsSection from "../components/sections/ProjectsSection";
 import ServicesSection from "../components/sections/ServicesSection";
 import ContactSection from "../components/sections/ContactSection";
+import Footer from "../components/Footer";
 
 export default function HomePage() {
 
@@ -16,6 +17,7 @@ export default function HomePage() {
       <SkillsSection />
       <ServicesSection />
       <ContactSection />
+      <Footer />
     </div>
   );
 }

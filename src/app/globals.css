@@ -46,3 +46,32 @@ html, body {
 .bounceArrow {
   animation: bounce 4s ease-in-out infinite;
 }
+
+/* Bundle 2: UX polish */
+html {
+  scroll-padding-top: 1.5rem;
+}
+
+::selection {
+  background: #ececec;
+  color: #1f1f1f;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body {
+    scroll-behavior: auto;
+  }
+  .bounceArrow {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
