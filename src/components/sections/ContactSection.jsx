@@ -90,7 +90,7 @@ export default function ContactSection() {
     {
       icon: MapPin,
       label: "Location",
-      value: "Egypt, Damitta",
+      value: "Damietta, Egypt",
       link: null
     }
   ];
@@ -105,7 +105,7 @@ export default function ContactSection() {
     {
       icon: Linkedin,
       label: "LinkedIn",
-      url: "https://www.linkedin.com/in/ashrafelgezery",
+      url: "https://www.linkedin.com/in/%D9%90ashrafelgezery",
       color: "hover:bg-blue-600"
     }
   ];

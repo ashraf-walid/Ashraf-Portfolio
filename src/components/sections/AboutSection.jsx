@@ -24,7 +24,7 @@ export default function AboutSection() {
         >
           <Image
             src="/profile/profile-2.jpg"
-            alt="Portrait of Ashraf Elgezery, Frontend Developer"
+            alt="Portrait of Ashraf Elgezery, Full-Stack Developer"
             className="w-28 h-28 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full object-cover border-4"
             width={200}
             height={200}
@@ -56,7 +56,7 @@ export default function AboutSection() {
           transition={{ duration: 0.5, delay: 0.4 }}
           viewport={{ once: true }}
         >
-          Front End Develober
+          Full-Stack Developer
         </motion.h3>
         <motion.div
           className="bg-[#1b1b1b] w-full rounded-xl px-4 py-2 flex gap-2 text-sm sm:text-base items-center"
@@ -83,7 +83,7 @@ export default function AboutSection() {
           transition={{ duration: 0.4, delay: 0.7 }}
           viewport={{ once: true }}
         >
-          <MapPin aria-hidden="true" />Egypt, Damitta
+          <MapPin aria-hidden="true" />Damietta, Egypt
         </motion.div>
       </motion.div>
       {/* Get to know me */}
@@ -110,7 +110,7 @@ export default function AboutSection() {
           transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
         >
-          Advanced Frontend Development
+          Software built around real business rules
         </motion.div>
         <motion.div
           className="text-base sm:text-xl text-gray-300"
@@ -119,7 +119,7 @@ export default function AboutSection() {
           transition={{ duration: 0.5, delay: 0.5 }}
           viewport={{ once: true }}
         >
-          Beyond just UI, I engineer complete web solutions. From secure authentication systems to complex data visualization, I leverage modern tools like Next.js 15 and Tailwind to build production-ready software.
+          I combine a commerce and accounting background (B.Com, Al-Azhar University, 2020) with full-stack development. I am the sole developer of an internal client-accounts system used in a maritime port operations environment, and I design and build products end to end — from data models and business rules to Arabic RTL interfaces, access control, reporting, notifications, and deployment.
         </motion.div>
         <motion.div
           className="text-base sm:text-xl text-gray-300"
@@ -128,7 +128,7 @@ export default function AboutSection() {
           transition={{ duration: 0.5, delay: 0.6 }}
           viewport={{ once: true }}
         >
-          Developed and deployed multiple web applications using React.js and Next.js.
+          My work focuses on practical business systems: client accounts, invoicing, balances, installments, inventory, role-based permissions, audit trails, Excel imports, reminders, and offline-first workflows for users who cannot depend on a stable connection.
         </motion.div>
         <motion.div
           className="flex flex-col sm:flex-row bg-[#232323] p-6 sm:p-8 justify-between rounded-3xl gap-6 sm:gap-0"
@@ -166,9 +166,9 @@ export default function AboutSection() {
             transition={{ duration: 0.4, delay: 1.0 }}
             viewport={{ once: true }}
           >
-            <div className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4">15+</div>
-            <div className="text-gray-400 text-base sm:text-lg">Technologies</div>
-            <div className="text-gray-400 text-base sm:text-lg">Mastered</div>
+            <div className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4">PWA</div>
+            <div className="text-gray-400 text-base sm:text-lg">Offline-first</div>
+            <div className="text-gray-400 text-base sm:text-lg">Arabic RTL systems</div>
           </motion.div>
         </motion.div>
         {/* Details */}
@@ -188,9 +188,9 @@ export default function AboutSection() {
             viewport={{ once: true }}
           >
             <div className="text-gray-400 text-sm sm:text-base mb-2">Specialization</div>
-            <div className="text-xl sm:text-2xl mb-6 sm:mb-10">Wep Develpment</div>
+            <div className="text-xl sm:text-2xl mb-6 sm:mb-10">Financial &amp; Operational Systems</div>
             <div className="text-gray-400 text-base sm:text-lg mb-2">Education</div>
-            <div className="text-xl sm:text-2xl">Bachelor's Degree</div>
+            <div className="text-xl sm:text-2xl">B.Com, Al-Azhar University (2020)</div>
           </motion.div>
           {/* coulm Two */}
           <motion.div
@@ -200,8 +200,8 @@ export default function AboutSection() {
             transition={{ duration: 0.5, delay: 1.0 }}
             viewport={{ once: true }}
           >
-            <div className="text-gray-400 text-sm sm:text-base mb-2">Experiace Level</div>
-            <div className="text-xl sm:text-2xl mb-6 sm:mb-10">Junior</div>
+            <div className="text-gray-400 text-sm sm:text-base mb-2">Domain</div>
+            <div className="text-xl sm:text-2xl mb-6 sm:mb-10">Maritime &amp; Port Operations</div>
             <div className="text-gray-400 text-sm sm:text-base mb-2">Languages</div>
             <div className="text-xl sm:text-2xl">Arabic, English</div>
           </motion.div>

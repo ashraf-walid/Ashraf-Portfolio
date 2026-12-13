@@ -4,24 +4,27 @@ import ScrollToTop from "../components/scroll";
 import ClientWrapper from "@/components/ClientWrapper";
 
 export const metadata = {
-  title: "Ashraf Elgezery | Frontend Developer",
+  metadataBase: new URL("https://ashraf-portfolio-seven.vercel.app/"),
+  title: "Ashraf Elgezery | Full-Stack Developer — Financial & Operational Systems",
   description:
-    "Frontend Developer specializing in React, Next.js, and building modern, responsive web applications.",
+    "Full-Stack Developer building Arabic RTL financial and operational systems with Next.js, React, and TypeScript: client accounts, invoicing, balances, role-based permissions, and offline-first PWAs.",
   keywords: [
-    "Frontend Developer",
-    "React Developer",
+    "Full-Stack Developer",
     "Next.js Developer",
-    "JavaScript",
-    "Web Development",
-    "Responsive Design",
+    "React Developer",
+    "TypeScript",
+    "Financial Systems",
+    "ERP",
+    "Arabic RTL",
+    "Offline-First PWA",
+    "MongoDB",
     "Portfolio",
   ],
   openGraph: {
-    title: "Ashraf Elgezery | Frontend Developer",
+    title: "Ashraf Elgezery | Full-Stack Developer — Financial & Operational Systems",
     description:
-      "Frontend Developer specializing in React, Next.js, and building modern, responsive web applications.",
+      "Arabic RTL financial and operational systems with Next.js, React, and TypeScript — client accounts, invoicing, balances, and offline-first workflows.",
     url: "https://ashraf-portfolio-seven.vercel.app/",
-    metadataBase: new URL("https://ashraf-portfolio-seven.vercel.app/"),
     siteName: "Ashraf Elgezery Portfolio",
     images: [
       {
@@ -35,9 +38,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ashraf Elgezery | Frontend Developer",
+    title: "Ashraf Elgezery | Full-Stack Developer — Financial & Operational Systems",
     description:
-      "Frontend Developer specializing in React, Next.js, and building modern, responsive web applications.",
+      "Arabic RTL financial and operational systems with Next.js, React, and TypeScript — client accounts, invoicing, balances, and offline-first workflows.",
     images: ["/profile/profile-2.jpg"],
   },
 };
@@ -65,11 +68,11 @@ export default function RootLayout({ children }) {
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Ashraf Elgezery",
-              jobTitle: "Frontend Developer",
+              jobTitle: "Full-Stack Developer",
               url: "https://ashraf-portfolio-seven.vercel.app/",
               sameAs: [
-                "https://github.com/yourusername",
-                "https://linkedin.com/in/yourusername",
+                "https://github.com/ashraf-walid",
+                "https://www.linkedin.com/in/%D9%90ashrafelgezery",
               ],
             }),
           }}

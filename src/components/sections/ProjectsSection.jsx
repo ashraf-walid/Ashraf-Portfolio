@@ -8,101 +8,74 @@ export default function ProjectsSection() {
   const projects = [
     {
       id: 9,
-      name: "Amanat (Tader-Amnat) - SaaS PWA",
-      description: "A high-quality storage fee billing system, designed for offline operation, for Damietta Port. It features sophisticated storage fee calculations, caching in an IndexedDB database, Arabic search indexing, automatic web-based push notifications, and an analytical dashboard for administrators. It is designed to operate efficiently even with a weak internet connection.",
+      name: "Amanat — Client Accounts System",
+      description: "Port client accounts were managed across disconnected records, making balances, deposits, and invoice deductions hard to verify. As the sole developer, I built an internal Arabic RTL system covering client balances, deposit submission and accounting approval, NAVIS invoice deductions, and role-based permissions. Key decisions: offline-first caching with IndexedDB, Arabic-insensitive search, web push notifications, and an audit trail for sensitive actions. The result is one system where staff and clients see the same consolidated balance, even on a weak connection. Internal system — shown as a case study without a public demo.",
       image: "/projects/amanat.PNG",
       technologies: ["Next.js 16", "React 19", "MongoDB", "Mongoose", "Dexie.js", "Service Workers", "Web Push", "JWT", "Tailwind CSS v4"],
-      liveDemo: "https://tader-amnat.vercel.app/",
-      githubRepo: "https://github.com/ashraf-walid/tader-amnat",
       featured: true,
-      isPrivate: false,
-      demoCredentials: {
-        username: "admin",
-        password: "123"
-      }
+      isPrivate: true
     },
     {
       id: 8,
-      name: "Offline-First Web Architecture",
-      description: "A robust offline-first architecture for browser applications. Features IndexedDB local storage, a revision-based sync queue for data consistency, and manual backup strategies. Designed to provide a desktop-like experience with reliable offline usage and secure server-side validation.",
+      name: "Offline-First ERP PWA",
+      description: "Small businesses need ERP workflows that do not stop when the internet does. I built an Arabic-first ERP that runs in the browser with IndexedDB as its primary database: sales, purchases, inventory, customers, suppliers, treasury, and profit reports. Key decisions: a revision-based sync queue for data consistency, role-based access control, audit logs, backup and recovery, licensing, and optional cloud synchronization. It delivers a desktop-like experience with reliable offline usage and secure server-side validation.",
       image: "/projects/erpsahl.PNG",
-      technologies: ["PWA", "IndexedDB", "Service Workers", "Revision-based Sync", "Web Storage API", "JSON Backup"],
+      technologies: ["Next.js", "React", "Tailwind CSS", "PWA", "IndexedDB", "MongoDB", "JWT", "Revision-based Sync"],
       liveDemo: "https://www.erpsahl.online/ar",
       githubRepo: "https://github.com/ashraf-walid/SaaS-PWA",
       featured: true,
       isPrivate: false,
-      demoCredentials: {
-        note: "Click (Launch Demo Mode) on the homepage to start"
-      }
+      demoNote: "Click (Launch Demo Mode) on the homepage to start — no account needed"
     },
     {
-      id: 7,
-      name: "Buy Tech Store",
-      description: "Modern e-commerce platform for tech products. Built with Next.js 14 (App Router), MongoDB, and Zustand. Features include secure payments, admin dashboard, server-side API validation, and robust performance.",
-      image: "/projects/buy-tech-store.png",
-      technologies: ["Next.js 14", "MongoDB", "Zustand", "Tailwind CSS", "Cloudinary"],
-      liveDemo: "https://buy-tech-store.vercel.app/",
-      adminPanel: "https://buy-tech-store.vercel.app/login",
-      githubRepo: "https://github.com/ashraf-walid/Buy-Tech-Store.git",
+      id: 10,
+      name: "LifeCore — Personal Finance PWA",
+      description: "Personal finance tracking fails when entry is slow and reminders are missed. I built a mobile-first, offline-first Arabic RTL PWA for accounts, installments, statements, tasks, notes, and links. Key decisions: server-side installment reminders via push notifications, persistent local caching so repeat opens are instant on mobile data, and Arabic-insensitive search across records. The result is a one-question-per-screen tool designed around daily use, not accounting completeness.",
+      technologies: ["Next.js 16", "TypeScript", "Tailwind CSS", "Zustand", "IndexedDB", "MongoDB", "Web Push"],
+      githubRepo: "https://github.com/ashraf-walid/LifeCore",
       featured: true,
-      demoCredentials: {
-        username: "2M",
-        password: "123@@"
-      }
+      isPrivate: false
     },
     {
       id: 6,
       name: "DCHC Billing Portal",
-      description: "Billing and invoicing portal for DCHC that ingests NAVIS billing feeds, lets admins manage user accounts, and allows authenticated customers to view, search, and download PDF invoices. The app handles JWT-based auth, connects to MongoDB for user data, and renders Arabic-first PDF invoices generated from NAVIS XML and webhook payloads.",
+      description: "Customers needed a clear way to see and download their invoices, while staff needed control over accounts. I built a billing portal that ingests NAVIS billing feeds, lets admins manage user accounts, and lets authenticated customers view, search, and download PDF invoices. Key decisions: JWT-based auth, MongoDB for user data, and Arabic-first PDF invoices generated from NAVIS XML and webhook payloads. Internal system — shown as a case study without a public demo.",
       image: "/projects/dchc.jpeg",
       technologies: ["Next.js 15", "React 19", "Tailwind CSS", "MongoDB", "React Query", "JWT", "pdfmake"],
-      liveDemo: "https://dchc-billing-lt33.vercel.app/",
-      githubRepo: "https://github.com/ashraf-walid/DCHCBilling",
-      featured: true
+      featured: true,
+      isPrivate: true
+    },
+    {
+      id: 7,
+      name: "Buy Tech Store",
+      description: "A tech retailer needed an Arabic RTL store with real order management, not just a catalog. I built an e-commerce application for laptops and computer devices with product search and filtering, cart and order management, cash-on-delivery workflows, and image management. Key decisions: Next.js App Router with server-side API validation, MongoDB, and Zustand state management, plus a full administration interface. The result is a complete store the owner can operate day to day.",
+      image: "/projects/buy-tech-store.png",
+      technologies: ["Next.js 14", "MongoDB", "Zustand", "Tailwind CSS", "Cloudinary"],
+      liveDemo: "https://buy-tech-store.vercel.app/",
+      githubRepo: "https://github.com/ashraf-walid/Buy-Tech-Store",
+      featured: true,
+      isPrivate: false
     },
     {
       id: 1,
       name: "E-Commerce Website",
-      description: "A full-featured online store with product catalog, shopping cart, Favorites page, Payment and confirmation page, Advanced Filter, user authentication. Solves the need for businesses to sell products online with a modern, responsive interface.",
+      description: "A full-featured online store with product catalog, shopping cart, favorites, payment and confirmation pages, advanced filtering, and user authentication — a modern, responsive interface for businesses selling online.",
       image: "/projects/ecommerce.PNG",
-      technologies: ["Next.js", "Firebase", "Zustand (state management)", "Tailwind CSS", "Lucide", "Node.js"],
+      technologies: ["Next.js", "Firebase", "Zustand", "Tailwind CSS", "Lucide", "Node.js"],
       liveDemo: "https://e-commerce-version-arabic.vercel.app/",
       githubRepo: "https://github.com/ashraf-walid/e-commerce-version-arabic",
-      featured: true
+      featured: false
     },
     {
       id: 2,
       name: "Admin Panel",
-      description: "A modern admin dashboard built with React and Firebase, featuring user management, authentication, and dashboard analytics. The application provides an interface for administrators to manage users and view system analytics.",
+      description: "A modern admin dashboard built with React and Firebase, featuring user management, authentication, and dashboard analytics for administrators.",
       image: "/projects/admin-dashboard.PNG",
-      technologies: ["React 19", "Firebase", "React Router DOM", "Vite", "Tailwind CSS", "Zustand", "Lucide React (icons)"],
+      technologies: ["React 19", "Firebase", "React Router DOM", "Vite", "Tailwind CSS", "Zustand", "Lucide React"],
       liveDemo: "https://admin-panel-ten-mu.vercel.app/",
-      githubRepo: "https://github.com/ashraf-walid/Admin-Panel.git",
-      featured: true
-    },
-    {
-      id: 3,
-      name: "E-Commerce",
-      description: `This project is currently under development and will be released soon. 
-                    It already includes the core e-commerce functionality such as product listings.    
-                    More features like advanced filtering, and secure payments are coming soon.`,
-      technologies: ["Firebase Auth", "Zustand", "React"],
-      liveDemo: "https://hilal-computer.vercel.app/",
-      githubRepo: "https://github.com/ashraf-walid/HILAL-Computer.git",
-      featured: false,
-      note: "In Progress",
-    },
-    {
-      id: 4,
-      name: "Personal Static Website",
-      description: "One of my earliest projects: a fully responsive personal website built with pure HTML, CSS, and JavaScript. It includes multiple sections such as articles, gallery, testimonials, team members, and interactive features, designed to practice layout, responsiveness, and clean UI structure.",
-      image: "/projects/personal-site.png",
-      technologies: ["HTML5", "CSS3", "JavaScript"],
-      liveDemo: "https://ashraf-walid.github.io/Landing-Page/",
-      githubRepo: "https://github.com/ashraf-walid/Landing-Page.git",
+      githubRepo: "https://github.com/ashraf-walid/Admin-Panel",
       featured: false
     }
-
   ];
 
   return (
@@ -141,7 +114,7 @@ export default function ProjectsSection() {
             transition={{ duration: 0.6, delay: 0.4 }}
             viewport={{ once: true }}
           >
-            A collection of projects that showcase my skills in web development, from full-stack applications to modern user interfaces.
+            Production systems and products I designed and built end to end — financial and operational workflows, offline-first PWAs, and e-commerce.
           </motion.p>
         </motion.div>
 
@@ -215,21 +188,24 @@ export default function ProjectsSection() {
                       <>
                         <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 z-10"></div>
                         <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center">
-                          <span className="text-4xl">🛒</span>
+                          <span className="text-4xl font-bold text-gray-300">{project.name.charAt(0)}</span>
                         </div>
                       </>)
                     }
                     {/* Overlay on hover */}
-                    <a
-                      href={project.liveDemo}
-                      target="_blank">
-                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
-                        <div className="text-center text-white">
-                          <p className="text-lg font-semibold mb-2">View Project</p>
-                          <p className="text-sm opacity-90">Click to see more details</p>
+                    {project.liveDemo && (
+                      <a
+                        href={project.liveDemo}
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
+                          <div className="text-center text-white">
+                            <p className="text-lg font-semibold mb-2">View Project</p>
+                            <p className="text-sm opacity-90">Click to see more details</p>
+                          </div>
                         </div>
-                      </div>
-                    </a>
+                      </a>
+                    )}
                   </div>
 
                   {/* Project Content */}
@@ -238,7 +214,7 @@ export default function ProjectsSection() {
                       {project.name}
                       {project.isPrivate && (
                         <span className="px-3 py-1 bg-amber-500/10 text-amber-500 text-xs font-medium rounded-full border border-amber-500/20">
-                          Private Repo
+                          Internal System
                         </span>
                       )}
                     </h4>
@@ -246,35 +222,10 @@ export default function ProjectsSection() {
                       {project.description}
                     </p>
 
-                    {/* Demo Credentials - Only show if available */}
-                    {project.demoCredentials && (
+                    {/* Demo note - only for public demo mode, never credentials */}
+                    {project.demoNote && (
                       <div className="mb-4 p-4 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl border border-blue-500/20">
-                        <div className="flex items-center gap-2 mb-2">
-                          <svg className="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-                          </svg>
-                          <h5 className="text-sm font-semibold text-blue-300">Demo Access</h5>
-                        </div>
-                        <div className="text-xs text-gray-300 flex flex-wrap items-center gap-x-4 gap-y-1">
-                          {project.demoCredentials.username && (
-                            <p className="flex items-center gap-2">
-                              <span className="font-medium text-blue-200">Username:</span>
-                              <code className="bg-black/30 px-2 py-0.5 rounded text-blue-100">{project.demoCredentials.username}</code>
-                            </p>
-                          )}
-                          {project.demoCredentials.password && (
-                            <p className="flex items-center gap-2">
-                              <span className="font-medium text-blue-200">Password:</span>
-                              <code className="bg-black/30 px-2 py-0.5 rounded text-blue-100">{project.demoCredentials.password}</code>
-                            </p>
-                          )}
-                          {project.demoCredentials.note && (
-                            <p className="flex items-center gap-2">
-                              <span className="font-medium text-blue-200">Instruction:</span>
-                              <span className="text-blue-100 font-medium bg-black/20 px-2 py-0.5 rounded">{project.demoCredentials.note}</span>
-                            </p>
-                          )}
-                        </div>
+                        <p className="text-xs text-blue-100 font-medium">{project.demoNote}</p>
                       </div>
                     )}
 
@@ -295,41 +246,24 @@ export default function ProjectsSection() {
 
                     {/* Action Buttons */}
                     <div className="flex flex-col sm:flex-row gap-3">
-                      <a
-                        href={project.liveDemo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => trackAction({
-                          actionType: "live_demo",
-                          projectName: project.name,
-                          projectUrl: project.liveDemo,
-                          buttonLabel: "Live Demo"
-                        })}
-                        className="flex items-center justify-center gap-2 px-4 py-3 bg-slate-100 text-zinc-700 font-semibold rounded-xl hover:bg-[#cacaca] focus:ring-2 focus:ring-accent focus:outline-none duration-500 transition flex-1"
-                      >
-                        <ExternalLink size={18} />
-                        Live Demo
-                      </a>
-                      {project.adminPanel && (
+                      {project.liveDemo && (
                         <a
-                          href={project.adminPanel}
+                          href={project.liveDemo}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => trackAction({
-                            actionType: "admin_panel",
+                            actionType: "live_demo",
                             projectName: project.name,
-                            projectUrl: project.adminPanel,
-                            buttonLabel: "Admin Panel"
+                            projectUrl: project.liveDemo,
+                            buttonLabel: "Live Demo"
                           })}
-                          className="flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-600 to-blue-500 text-white font-semibold rounded-xl hover:from-purple-600 hover:to-blue-600 focus:ring-2 focus:ring-purple-400 focus:outline-none duration-500 transition flex-1 shadow-lg"
+                          className="flex items-center justify-center gap-2 px-4 py-3 bg-slate-100 text-zinc-700 font-semibold rounded-xl hover:bg-[#cacaca] focus:ring-2 focus:ring-accent focus:outline-none duration-500 transition flex-1"
                         >
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                          </svg>
-                          Admin Panel
+                          <ExternalLink size={18} />
+                          Live Demo
                         </a>
                       )}
-                      {project.githubRepo !== "#" && (
+                      {project.githubRepo && (
                         <a
                           href={project.githubRepo}
                           target="_blank"
@@ -345,6 +279,11 @@ export default function ProjectsSection() {
                           <Github size={18} />
                           GitHub
                         </a>
+                      )}
+                      {!project.liveDemo && !project.githubRepo && (
+                        <p className="text-sm text-gray-400 flex items-center">
+                          Internal production system — details available on request.
+                        </p>
                       )}
                     </div>
                   </div>
@@ -423,9 +362,7 @@ export default function ProjectsSection() {
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center">
-                        <span className="text-3xl">
-                          {project.name.includes("Auth") ? "🔐" : "💼"}
-                        </span>
+                        <span className="text-3xl font-bold text-gray-300">{project.name.charAt(0)}</span>
                       </div>
                     )}
                     {/* Overlay on hover */}
@@ -487,7 +424,7 @@ export default function ProjectsSection() {
                         <ExternalLink size={14} />
                         Demo
                       </a>
-                      {project.githubRepo !== "#" && (
+                      {project.githubRepo && (
                         <a
                           href={project.githubRepo}
                           target="_blank"

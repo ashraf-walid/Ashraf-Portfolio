@@ -1,15 +1,11 @@
 "use client";
 import { motion } from "framer-motion";
-import { 
-  Monitor, 
-  Code, 
-  ShoppingCart, 
-  Zap, 
-  Rocket,
-  Palette,
+import {
+  Database,
+  WifiOff,
+  LayoutDashboard,
   Smartphone,
   Globe,
-  Database,
   Shield,
   Settings,
   GitBranch
@@ -19,51 +15,27 @@ export default function ServicesSection() {
   const services = [
     {
       id: 1,
-      title: "UI / Front-End Development",
-      description: "Building responsive, modern, and fast websites using Next.js, React, and Tailwind CSS. Pixel-perfect implementation from Figma/PSD designs with accessibility & SEO best practices.",
-      icon: Monitor,
-      features: ["Next.js & React", "Tailwind CSS", "Figma/PSD to Code", "Accessibility & SEO", "Cross-browser Testing"],
+      title: "Business Systems",
+      description: "Custom systems for the work your business runs on: client accounts, invoicing, balances, installments, inventory, and reports — designed around your actual rules, with an Arabic RTL interface your team can use all day.",
+      icon: Database,
+      features: ["Client Accounts & Balances", "Invoicing & Statements", "Inventory & Treasury", "Excel Import Workflows", "Reports & Reconciliation"],
       color: "hover:bg-blue-500/10 hover:border-blue-500/50"
     },
     {
       id: 2,
-      title: "Full-Stack Web Apps",
-      description: "Developing complete applications with Next.js + Firebase. Real-time features, API integrations, and comprehensive backend solutions for modern web applications.",
-      icon: Code,
-      features: ["Next.js + Firebase", "Real-time Features", "API Integrations", "Authentication", "Cloud Functions"],
+      title: "Offline-First Web Apps",
+      description: "Installable PWAs that keep working when the connection drops and sync when it returns — local-first storage, background sync, and push reminders for due dates and approvals.",
+      icon: WifiOff,
+      features: ["PWA & Service Workers", "IndexedDB Local Storage", "Sync Queues & Backup", "Web Push Reminders", "Mobile-First Design"],
       color: "hover:bg-green-500/10 hover:border-green-500/50"
     },
     {
       id: 3,
-      title: "E-Commerce Solutions",
-      description: "Custom e-commerce stores with product management, shopping cart, and secure payment processing. Complete admin dashboards for business management.",
-      icon: ShoppingCart,
-      features: ["Custom Stores", "Payment Gateways", "Admin Dashboards", "Product Management", "Order Tracking"],
+      title: "Dashboards & Admin Tools",
+      description: "Admin interfaces with the controls sensitive work needs: role-based permissions, approval flows, audit logs, and search that understands Arabic — so every action is traceable to who did it.",
+      icon: LayoutDashboard,
+      features: ["Role-Based Permissions", "Approval Workflows", "Audit Logs", "Arabic Search", "Analytics Dashboards"],
       color: "hover:bg-purple-500/10 hover:border-purple-500/50"
-    },
-    {
-      id: 4,
-      title: "Performance & Optimization",
-      description: "Optimizing site speed and Core Web Vitals. Image optimization, caching strategies, and comprehensive SEO improvements for better user experience.",
-      icon: Zap,
-      features: ["Core Web Vitals", "Image Optimization", "Caching", "Lighthouse", "SEO Improvements"],
-      color: "hover:bg-yellow-500/10 hover:border-yellow-500/50"
-    },
-    {
-      id: 5,
-      title: "Deployment & Maintenance",
-      description: "Hosting setup with Vercel or Firebase Hosting. CI/CD pipelines, bug fixing, updates, and long-term maintenance with Git workflow setup.",
-      icon: Rocket,
-      features: ["Vercel/Firebase Hosting", "CI/CD Pipelines", "Bug Fixing", "Updates", "Git Workflow"],
-      color: "hover:bg-red-500/10 hover:border-red-500/50"
-    },
-    {
-      id: 6,
-      title: "Design & UX",
-      description: "Creating beautiful, user-friendly interfaces with modern design principles. Responsive design, user experience optimization, and interactive elements.",
-      icon: Palette,
-      features: ["UI/UX Design", "Responsive Design", "Interactive Elements", "User Testing", "Design Systems"],
-      color: "hover:bg-pink-500/10 hover:border-pink-500/50"
     }
   ];
 
@@ -85,8 +57,8 @@ export default function ServicesSection() {
             What I Can Do For You
           </h2>
           <p className="text-base sm:text-xl text-gray-300 max-w-2xl mx-auto">
-            Comprehensive web development services, 
-            ensuring your digital presence is modern, fast, and user-friendly.
+            Focused on one thing: financial and operational systems
+            that match how your business actually works.
           </p>
         </motion.div>
 
@@ -237,10 +209,10 @@ export default function ServicesSection() {
         <div className="mt-8 sm:mt-12 md:mt-16 text-center">
           <div className="bg-surface rounded-3xl p-6 sm:p-8">
             <h3 className="text-xl sm:text-2xl font-bold text-accent mb-4">
-              Ready to Start Your Project?
+              Have a system in mind?
             </h3>
             <p className="text-gray-300 text-base sm:text-lg mb-6">
-              Let's discuss your requirements and create something amazing together.
+              Tell me about the workflow — accounts, invoices, approvals — and I'll tell you honestly what it needs.
             </p>
             <a
               href="#contact"

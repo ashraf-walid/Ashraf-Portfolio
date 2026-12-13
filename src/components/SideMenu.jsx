@@ -154,7 +154,7 @@ export default function SideMenu() {
           <a href="https://www.facebook.com/ashrf.aljzyry.2025" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-[50px] h-[50px] flex items-center justify-center bg-[#232323] text-blue-600 hover:text-blue-800 rounded-full text-[20px] transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
             <Facebook size={24} />
           </a>
-          <a href="https://www.linkedin.com/in/ِashrafelgezery" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-[50px] h-[50px] flex items-center justify-center bg-[#232323] text-blue-500 hover:text-blue-700 rounded-full text-[20px] transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+          <a href="https://www.linkedin.com/in/%D9%90ashrafelgezery" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-[50px] h-[50px] flex items-center justify-center bg-[#232323] text-blue-500 hover:text-blue-700 rounded-full text-[20px] transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
             <Linkedin size={24} />
           </a>
           <a href="https://github.com/ashraf-walid" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="w-[50px] h-[50px] flex items-center justify-center bg-[#232323] text-gray-300 hover:text-gray-600 rounded-full text-[20px] transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-400">

@@ -81,9 +81,9 @@ export default function HomeSection() {
           <span className="text-accent">I'm a </span>
           <ReactTyped
             strings={[
-              "Frontend Developer",
-              "React Next.js Enthusiast",
-              "Passionate about UI/UX",
+              "Full-Stack Developer",
+              "Financial & Operational Systems",
+              "Arabic RTL · Offline-First PWAs",
             ]}
             typeSpeed={80}
             backSpeed={40}
@@ -102,11 +102,10 @@ export default function HomeSection() {
             }
           }}
         >
-          Specialized in building high-performance, secure web applications with React & Next.js. I blend premium UI/UX with robust functionality to deliver seamless user experiences.
+          I build Arabic RTL financial and operational systems with Next.js, React, and TypeScript — client accounts, invoicing, balances, and role-based workflows that keep working offline. My commerce and accounting background means I understand the business rules behind the screens, not just the screens.
         </motion.p>
-        <motion.a
-          href={`#projects`}
-          className="inline-block px-6 py-3 mt-8 sm:mt-12 md:mt-16 text-lg bg-[#515151] hover:bg-[#393939] font-semibold rounded-full shadow-md text-white focus:ring-2 focus:ring-accent focus:outline-none duration-500 transition"
+        <motion.div
+          className="flex flex-col sm:flex-row gap-4 mt-8 sm:mt-12 md:mt-16 justify-center md:justify-start"
           variants={{
             hidden: { opacity: 0, y: 30, scale: 0.9 },
             visible: {
@@ -116,11 +115,25 @@ export default function HomeSection() {
               transition: { duration: 0.6, ease: "easeOut" }
             }
           }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
         >
-          View My Work
-        </motion.a>
+          <motion.a
+            href="#projects"
+            className="inline-block px-6 py-3 text-lg bg-[#515151] hover:bg-[#393939] font-semibold rounded-full shadow-md text-white focus:ring-2 focus:ring-accent focus:outline-none duration-500 transition"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            View My Work
+          </motion.a>
+          <motion.a
+            href="/C.V Ashraf Elgezery.pdf"
+            download
+            className="inline-block px-6 py-3 text-lg border-2 border-neutral-200 hover:bg-[#5f5f5f] font-semibold rounded-full shadow-md text-white focus:ring-2 focus:ring-accent focus:outline-none duration-500 transition"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            Download CV
+          </motion.a>
+        </motion.div>
       </motion.div>
 
       {/* Right Side: Image */}

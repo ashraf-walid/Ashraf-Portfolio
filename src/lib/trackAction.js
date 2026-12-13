@@ -11,7 +11,7 @@
  * // Track Live Demo button click
  * trackAction({
  *   actionType: "live_demo",
- *   projectName: "Amanat (Tader-Amnat) - SaaS PWA",
+ *   projectName: "Amanat — Client Accounts System",
  *   projectUrl: "https://amanat-app.com",
  *   buttonLabel: "Live Demo"
  * });

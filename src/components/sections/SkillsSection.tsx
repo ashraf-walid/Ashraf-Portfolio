@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 interface Skill {
   name: string;
-  icon: string;
+  icon?: string;
   tooltip: string;
   color: string;
 }
@@ -23,104 +23,53 @@ export default function SkillsSection() {
   const skillCategories: SkillCategory[] = [
     {
       title: "Frontend",
-      description: "Modern frontend technologies and frameworks",
+      description: "Interfaces users can work in all day — including full Arabic RTL",
       skills: [
-        {
-          name: "HTML5",
-          icon: "/icons/html5.svg",
-          tooltip: "Semantic markup for accessible, SEO-friendly web pages",
-          color: "hover:bg-red-500/20"
-        },
-        {
-          name: "CSS3",
-          icon: "/icons/css.svg",
-          tooltip: "Modern layouts, animations, and responsive design",
-          color: "hover:bg-blue-500/20"
-        },
-        {
-          name: "Javascript",
-          icon: "/icons/javascript.svg",
-          tooltip: "Dynamic, interactive web experiences and logic",
-          color: "hover:bg-yellow-500/20"
-        },
-        {
-          name: "React",
-          icon: "/icons/react.svg",
-          tooltip: "Built dynamic dashboards and SPAs with component-based architecture",
-          color: "hover:bg-blue-500/20"
-        },
-        {
-          name: "Next.js",
-          icon: "/icons/nextjs.svg",
-          tooltip: "Developed full-stack applications with server-side rendering and API routes",
-          color: "hover:bg-black/20"
-        },
-        {
-          name: "Tailwind CSS",
-          icon: "/icons/tailwind.svg",
-          tooltip: "Created responsive and modern UI designs with utility-first CSS",
-          color: "hover:bg-cyan-500/20"
-        },
-        {
-          name: "Context API",
-          icon: "/icons/context.svg",
-          tooltip: "Sharing state across components without prop drilling",
-          color: "hover:bg-green-500/20"
-        },
-        {
-          name: "Firebase",
-          icon: "/icons/firebase.svg",
-          tooltip: "Real-time database, authentication, and hosting for web apps",
-          color: "hover:bg-orange-500/10"
-        },
+        { name: "React", icon: "/icons/react.svg", tooltip: "Component-based dashboards and business interfaces", color: "hover:bg-blue-500/20" },
+        { name: "Next.js", icon: "/icons/nextjs.svg", tooltip: "Full-stack applications with App Router, SSR, and API routes", color: "hover:bg-black/20" },
+        { name: "TypeScript", icon: "/icons/typescript.svg", tooltip: "Type-safe code for financial rules and large codebases", color: "hover:bg-blue-600/20" },
+        { name: "JavaScript", icon: "/icons/javascript.svg", tooltip: "Dynamic, interactive web experiences and logic", color: "hover:bg-yellow-500/20" },
+        { name: "Tailwind CSS", icon: "/icons/tailwind.svg", tooltip: "Responsive, consistent UI with utility-first CSS", color: "hover:bg-cyan-500/20" },
+        { name: "Arabic RTL", tooltip: "Arabic-first interfaces, search normalization, and RTL layouts", color: "hover:bg-green-500/20" },
       ]
     },
     {
-      title: "Tools & Others",
-      description: "Development tools and additional technologies",
+      title: "Backend & Data",
+      description: "APIs, databases, and local-first storage behind the screens",
       skills: [
-        {
-          name: "Git",
-          icon: "/icons/git.svg",
-          tooltip: "Version control and collaborative development workflows",
-          color: "hover:bg-orange-600/20"
-        },
-        {
-          name: "Stripe",
-          icon: "/icons/stripe.svg",
-          tooltip: "Payment processing and subscription management",
-          color: "hover:bg-purple-500/20"
-        },
-        {
-          name: "ShadCN UI",
-          icon: "/icons/shadcn.svg",
-          tooltip: "Re-usable components built with Radix UI and Tailwind CSS",
-          color: "hover:bg-purple-600/20"
-        }
+        { name: "Next.js Route Handlers", icon: "/icons/nextjs.svg", tooltip: "Server-side APIs with validation and business rules", color: "hover:bg-black/20" },
+        { name: "MongoDB", tooltip: "Document data models for accounts, invoices, and balances", color: "hover:bg-green-600/20" },
+        { name: "Mongoose", tooltip: "Schemas and validation for MongoDB in production systems", color: "hover:bg-red-500/20" },
+        { name: "IndexedDB", tooltip: "Offline-first local storage as a primary database", color: "hover:bg-amber-500/20" },
+        { name: "Dexie", tooltip: "Structured IndexedDB access with sync queues", color: "hover:bg-purple-500/20" },
+        { name: "Zustand", tooltip: "Lightweight state management for complex workflows", color: "hover:bg-orange-500/20" },
+        { name: "Firebase", icon: "/icons/firebase.svg", tooltip: "Real-time database, authentication, and hosting", color: "hover:bg-orange-500/10" },
       ]
     },
     {
-      title: "Learning",
-      description: "Technologies I'm currently exploring and improving",
+      title: "Product Engineering",
+      description: "The details that make business software trustworthy",
       skills: [
-        {
-          name: "TypeScript",
-          icon: "/icons/typescript.svg",
-          tooltip: "Improving code quality and scalability with type safety",
-          color: "hover:bg-blue-600/20"
-        },
-        {
-          name: "NextAuth",
-          icon: "/icons/nextauth.svg",
-          tooltip: "Exploring authentication and authorization for Next.js apps",
-          color: "hover:bg-green-600/20"
-        },
-        {
-          name: "PWA",
-          icon: "/icons/pwa.svg",
-          tooltip: "Progressive Web Apps for offline support and native-like experiences",
-          color: "hover:bg-gray-500/10"
-        },
+        { name: "PWA / Offline-First", icon: "/icons/pwa.svg", tooltip: "Installable apps that keep working without a connection", color: "hover:bg-gray-500/10" },
+        { name: "Service Workers", tooltip: "Caching strategies and background sync", color: "hover:bg-teal-500/20" },
+        { name: "Web Push", tooltip: "Reminders and notifications users actually receive", color: "hover:bg-pink-500/20" },
+        { name: "JWT Auth", tooltip: "Authentication with server-side session checks", color: "hover:bg-indigo-500/20" },
+        { name: "RBAC", tooltip: "Fine-grained role-based permissions for sensitive actions", color: "hover:bg-rose-500/20" },
+        { name: "Audit Logs", tooltip: "Traceability for approvals, balances, and deductions", color: "hover:bg-slate-500/20" },
+        { name: "Excel Imports", tooltip: "Importing operational exports with matching and dedupe rules", color: "hover:bg-emerald-500/20" },
+      ]
+    },
+    {
+      title: "Business Domain",
+      description: "Commerce and accounting knowledge applied to software",
+      skills: [
+        { name: "Client Accounts", tooltip: "Balances, statements, and consolidated account views", color: "hover:bg-blue-500/20" },
+        { name: "Invoicing", tooltip: "Invoice ingestion, deduction, and Arabic PDF generation", color: "hover:bg-cyan-500/20" },
+        { name: "Balances", tooltip: "Opening balances and reconciliation against the books", color: "hover:bg-green-500/20" },
+        { name: "Installments", tooltip: "Installment plans, due dates, and collection tracking", color: "hover:bg-amber-500/20" },
+        { name: "Inventory", tooltip: "Stock, purchases, sales, and cost tracking", color: "hover:bg-orange-500/20" },
+        { name: "ERP Workflows", tooltip: "Sales, treasury, suppliers, and profit reports", color: "hover:bg-purple-500/20" },
+        { name: "Port Operations", tooltip: "Maritime and container-terminal operational context", color: "hover:bg-sky-500/20" },
       ]
     }
   ];
@@ -161,7 +110,7 @@ export default function SkillsSection() {
             transition={{ duration: 0.6, delay: 0.4 }}
             viewport={{ once: true }}
           >
-            A comprehensive collection of technologies I've worked with to create modern, scalable web applications.
+            The stack and domain knowledge behind the systems above — frontend, backend, offline-first engineering, and the business rules themselves.
           </motion.p>
         </motion.div>
 
@@ -238,12 +187,18 @@ export default function SkillsSection() {
                       ${skill.color}
                     `}>
                       <div className="w-12 h-12 sm:w-16 sm:h-16 mb-3 flex items-center justify-center">
-                        <img
-                          src={skill.icon}
-                          alt={`${skill.name} logo`}
-                          className="w-full h-full object-contain"
-                          aria-label={`${skill.name} technology icon`}
-                        />
+                        {skill.icon ? (
+                          <img
+                            src={skill.icon}
+                            alt={`${skill.name} logo`}
+                            className="w-full h-full object-contain"
+                            aria-label={`${skill.name} technology icon`}
+                          />
+                        ) : (
+                          <span className="text-2xl sm:text-3xl font-bold text-gray-300" aria-hidden="true">
+                            {skill.name.charAt(0)}
+                          </span>
+                        )}
                       </div>
                       <span className="text-white text-sm font-medium text-center">
                         {skill.name}
@@ -279,7 +234,7 @@ export default function SkillsSection() {
                 Solving Real Problems
               </h3>
               <p className="text-gray-300 text-base sm:text-lg leading-relaxed">
-                Technology is a means to an end. I leverage the React ecosystem to solve complex business challenges—whether it's handling massive datasets, ensuring real-time updates, or building intuitive dashboards for non-technical users.
+                Technology is a means to an end. I build around the business rules first — who may approve a deposit, how a balance is proven, what happens when the connection drops — then choose the stack that enforces them.
               </p>
             </div>
             <div>
@@ -287,7 +242,7 @@ export default function SkillsSection() {
                 Continuous Evolution
               </h3>
               <p className="text-gray-300 text-base sm:text-lg leading-relaxed">
-                The web moves fast, and so do I. From mastering Next.js 15's latest features to exploring new state management patterns, I constantly refine my stack to deliver the most modern and efficient solutions possible.
+                I keep the stack current where it matters: modern Next.js and React, TypeScript for financial logic, and offline-first patterns for users who cannot depend on a stable connection.
               </p>
             </div>
           </div>
